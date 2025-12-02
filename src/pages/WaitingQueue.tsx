@@ -122,18 +122,10 @@ export default function WaitingQueue() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                   <div>
                     <p className="text-sm text-muted-foreground">Model</p>
                     <p className="font-semibold">{car.carModel}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Type</p>
-                    <p className="font-semibold">{car.carType}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Color</p>
-                    <p className="font-semibold">{car.color}</p>
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Added to Queue</p>

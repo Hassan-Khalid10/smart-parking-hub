@@ -109,7 +109,6 @@ export default function RemoveCar() {
                   <TableHead>License Plate</TableHead>
                   <TableHead>Owner</TableHead>
                   <TableHead>Model</TableHead>
-                  <TableHead>Type</TableHead>
                   <TableHead>Slot</TableHead>
                   <TableHead>Entry Time</TableHead>
                   <TableHead>Action</TableHead>
@@ -121,7 +120,6 @@ export default function RemoveCar() {
                     <TableCell className="font-mono font-semibold">{car.licensePlate}</TableCell>
                     <TableCell>{car.ownerName}</TableCell>
                     <TableCell>{car.carModel}</TableCell>
-                    <TableCell>{car.carType}</TableCell>
                     <TableCell className="font-semibold">{car.slotNumber}</TableCell>
                     <TableCell className="text-sm">
                       {new Date(car.entryTime).toLocaleString()}

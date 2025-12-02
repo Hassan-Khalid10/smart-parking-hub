@@ -4,14 +4,8 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { toast } from '@/hooks/use-toast';
 import { addCar } from '@/services/parkingService';
-import { Car } from '@/types/parking';
-
-const carTypes = ['Sedan', 'SUV', 'Hatchback', 'Pickup', 'Hybrid/Electric'] as const;
-const colors = ['White', 'Black', 'Grey', 'Red', 'Blue', 'Silver', 'Green', 'Yellow', 'Custom'];
 
 export default function AddCar() {
   const navigate = useNavigate();
@@ -19,15 +13,12 @@ export default function AddCar() {
     licensePlate: '',
     ownerName: '',
     carModel: '',
-    carType: '' as Car['carType'],
-    color: '',
-    notes: '',
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.licensePlate || !formData.ownerName || !formData.carModel || !formData.carType || !formData.color) {
+    if (!formData.licensePlate || !formData.ownerName || !formData.carModel) {
       toast({
         title: 'Error',
         description: 'Please fill in all required fields',
@@ -48,9 +39,6 @@ export default function AddCar() {
         licensePlate: '',
         ownerName: '',
         carModel: '',
-        carType: '' as Car['carType'],
-        color: '',
-        notes: '',
       });
 
       setTimeout(() => navigate('/parking-grid'), 1500);
@@ -108,58 +96,6 @@ export default function AddCar() {
               onChange={(e) => setFormData({ ...formData, carModel: e.target.value })}
               className="bg-input border-border"
               required
-            />
-          </div>
-
-          {/* Car Type */}
-          <div className="space-y-2">
-            <Label htmlFor="carType">Car Type *</Label>
-            <Select
-              value={formData.carType}
-              onValueChange={(value) => setFormData({ ...formData, carType: value as Car['carType'] })}
-            >
-              <SelectTrigger className="bg-input border-border">
-                <SelectValue placeholder="Select car type" />
-              </SelectTrigger>
-              <SelectContent>
-                {carTypes.map((type) => (
-                  <SelectItem key={type} value={type}>
-                    {type}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Color */}
-          <div className="space-y-2">
-            <Label htmlFor="color">Color *</Label>
-            <Select
-              value={formData.color}
-              onValueChange={(value) => setFormData({ ...formData, color: value })}
-            >
-              <SelectTrigger className="bg-input border-border">
-                <SelectValue placeholder="Select color" />
-              </SelectTrigger>
-              <SelectContent>
-                {colors.map((color) => (
-                  <SelectItem key={color} value={color}>
-                    {color}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Notes */}
-          <div className="space-y-2">
-            <Label htmlFor="notes">Additional Notes</Label>
-            <Textarea
-              id="notes"
-              placeholder="Optional notes about the vehicle..."
-              value={formData.notes}
-              onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              className="bg-input border-border min-h-[100px]"
             />
           </div>
 

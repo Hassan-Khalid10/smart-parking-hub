@@ -104,41 +104,26 @@ export default function ParkingGrid() {
               <div className="space-y-3 pt-4 border-t border-border">
                 <h4 className="font-semibold text-primary">Vehicle Information</h4>
                 
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <p className="text-sm text-muted-foreground">License Plate</p>
-                    <p className="font-mono font-semibold">{selectedSlot.car.licensePlate}</p>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">License Plate:</span>
+                    <span className="font-mono font-semibold">{selectedSlot.car.licensePlate}</span>
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Owner</p>
-                    <p className="font-semibold">{selectedSlot.car.ownerName}</p>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Owner:</span>
+                    <span className="font-medium">{selectedSlot.car.ownerName}</span>
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Model</p>
-                    <p className="font-semibold">{selectedSlot.car.carModel}</p>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Model:</span>
+                    <span className="font-medium">{selectedSlot.car.carModel}</span>
                   </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Type</p>
-                    <p className="font-semibold">{selectedSlot.car.carType}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Color</p>
-                    <p className="font-semibold">{selectedSlot.car.color}</p>
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground">Entry Time</p>
-                    <p className="font-semibold text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Entry Time:</span>
+                    <span className="font-medium text-xs">
                       {new Date(selectedSlot.car.entryTime).toLocaleString()}
-                    </p>
+                    </span>
                   </div>
                 </div>
-
-                {selectedSlot.car.notes && (
-                  <div>
-                    <p className="text-sm text-muted-foreground">Notes</p>
-                    <p className="text-sm">{selectedSlot.car.notes}</p>
-                  </div>
-                )}
               </div>
             )}
           </div>
