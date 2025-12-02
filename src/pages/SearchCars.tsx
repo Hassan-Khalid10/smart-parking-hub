@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { searchCars } from '@/services/parkingService';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Car } from '@/types/parking';
 import { Search, MapPin } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -27,7 +26,7 @@ export default function SearchCars() {
     <div className="space-y-8 animate-fade-in">
       <div>
         <h1 className="text-4xl font-bold mb-2">Search Cars</h1>
-        <p className="text-muted-foreground">Find vehicles by license plate, owner, model, or type</p>
+        <p className="text-muted-foreground">Find vehicles by license plate, owner, or model</p>
       </div>
 
       {/* Search Form */}
@@ -37,7 +36,7 @@ export default function SearchCars() {
             <Label htmlFor="search">Search Query</Label>
             <Input
               id="search"
-              placeholder="Enter license plate, owner name, model, or type..."
+              placeholder="Enter license plate, owner name, or model..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="bg-input border-border text-lg"
@@ -89,18 +88,10 @@ export default function SearchCars() {
                     </Badge>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                     <div>
                       <p className="text-sm text-muted-foreground">Model</p>
                       <p className="font-semibold">{car.carModel}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Type</p>
-                      <p className="font-semibold">{car.carType}</p>
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">Color</p>
-                      <p className="font-semibold">{car.color}</p>
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">Location</p>
@@ -108,13 +99,12 @@ export default function SearchCars() {
                         Row {car.row}, Col {car.column}
                       </p>
                     </div>
-                  </div>
-
-                  <div className="mt-4 pt-4 border-t border-border">
-                    <p className="text-sm text-muted-foreground">Entry Time</p>
-                    <p className="text-sm font-semibold">
-                      {new Date(car.entryTime).toLocaleString()}
-                    </p>
+                    <div>
+                      <p className="text-sm text-muted-foreground">Entry Time</p>
+                      <p className="text-sm font-semibold">
+                        {new Date(car.entryTime).toLocaleString()}
+                      </p>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -134,7 +124,7 @@ export default function SearchCars() {
             </li>
             <li className="flex items-center gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>
-              You can search by license plate, owner name, car model, or vehicle type
+              You can search by license plate, owner name, or car model
             </li>
             <li className="flex items-center gap-2">
               <div className="w-1.5 h-1.5 rounded-full bg-primary"></div>

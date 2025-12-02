@@ -179,8 +179,7 @@ export const searchCars = (query: string): Car[] => {
         if (
           car.licensePlate.toLowerCase().includes(query.toLowerCase()) ||
           car.ownerName.toLowerCase().includes(query.toLowerCase()) ||
-          car.carModel.toLowerCase().includes(query.toLowerCase()) ||
-          car.carType.toLowerCase().includes(query.toLowerCase())
+          car.carModel.toLowerCase().includes(query.toLowerCase())
         ) {
           cars.push(car);
         }

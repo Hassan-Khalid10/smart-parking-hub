@@ -71,8 +71,6 @@ export default function SortedCars() {
                   <TableHead>License Plate</TableHead>
                   <TableHead>Owner Name</TableHead>
                   <TableHead>Car Model</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Color</TableHead>
                   <TableHead>Slot</TableHead>
                   <TableHead>Location</TableHead>
                   <TableHead>Entry Time</TableHead>
@@ -92,35 +90,6 @@ export default function SortedCars() {
                     </TableCell>
                     <TableCell className="font-semibold">{car.ownerName}</TableCell>
                     <TableCell>{car.carModel}</TableCell>
-                    <TableCell>
-                      <Badge variant="outline">{car.carType}</Badge>
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <div
-                          className="w-4 h-4 rounded-full border border-border"
-                          style={{
-                            backgroundColor:
-                              car.color.toLowerCase() === 'white'
-                                ? '#ffffff'
-                                : car.color.toLowerCase() === 'black'
-                                ? '#000000'
-                                : car.color.toLowerCase() === 'red'
-                                ? '#ef4444'
-                                : car.color.toLowerCase() === 'blue'
-                                ? '#3b82f6'
-                                : car.color.toLowerCase() === 'grey' || car.color.toLowerCase() === 'gray'
-                                ? '#6b7280'
-                                : car.color.toLowerCase() === 'green'
-                                ? '#22c55e'
-                                : car.color.toLowerCase() === 'yellow'
-                                ? '#eab308'
-                                : '#a1a1aa',
-                          }}
-                        ></div>
-                        <span>{car.color}</span>
-                      </div>
-                    </TableCell>
                     <TableCell className="font-semibold text-accent">
                       {car.slotNumber}
                     </TableCell>
